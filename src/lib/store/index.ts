@@ -46,7 +46,7 @@ function postgres(url: string): Backend {
   let ready: Promise<import('pg').Pool> | null = null;
   const pool = () => (ready ??= (async () => {
     const { default: pg } = await import('pg');
-    const p = new pg.Pool({ connectionString: url, max: 3, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 15_000 });
+    const p = new pg.Pool({ connectionString: url, max: 3, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 15_000, query_timeout: 20_000, keepAlive: true });
     // Serverless databases close idle connections; without a listener that would crash the process.
     p.on('error', () => {});
     await p.query('CREATE TABLE IF NOT EXISTS xray_analyses (key text PRIMARY KEY, data bytea NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())');

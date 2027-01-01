@@ -70,7 +70,7 @@ export function Workspace({ owner, repo }: { owner: string; repo: string }) {
       touchRecent({ owner: data.meta.owner, name: data.meta.name, sha: data.meta.id, dir: data.meta.dir, lang: data.languages[0]?.name ?? '', at: Date.now() });
       setSaved(!!readRecent().find((r) => r.owner === data.meta.owner && r.name === data.meta.name)?.saved);
     };
-    (async () => {
+    const run = async () => {
       if (sha && (sha.includes('-') || !dir)) { const hit = await load(sha); if (hit) return ready(hit); }
       reveal.current = true;
       const res = await fetch('/api/analyze', { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: `${owner}/${repo}${branch ? `/tree/${branch}` : ''}`, sha: sha?.slice(0, 40), dir }) });
@@ -81,10 +81,17 @@ export function Workspace({ owner, repo }: { owner: string; repo: string }) {
         if (e.type === 'done') done = e.sha;
         if (e.type === 'error') { failed = true; setError({ message: e.error, code: e.code }); }
       });
-      if (!done) { if (!failed) setError({ message: 'The connection closed before the analysis finished.' }); return; }
+      if (!done) { if (failed) return; throw new Error('stream ended early'); }
       const data = await load(done);
       if (data) ready(data); else setError({ message: 'The analysis finished but could not be loaded.' });
-    })().catch(() => { if (!ctl.signal.aborted) setError({ message: 'Could not reach the server.' }); });
+    };
+    // A dropped connection often follows an analysis the server has already saved, so one quiet retry usually succeeds.
+    run().catch(async () => {
+      await new Promise((r) => setTimeout(r, 1500));
+      if (ctl.signal.aborted) return;
+      setProgress({});
+      await run();
+    }).catch(() => { if (!ctl.signal.aborted) setError({ message: 'Could not reach the server.' }); });
     return () => ctl.abort();
   }, [owner, repo, attempt]);
 
