@@ -1,0 +1,307 @@
+{
+ "repo": "fastapi/full-stack-fastapi-template",
+ "sha": "72214c5",
+ "width": 1376,
+ "height": 616,
+ "nodes": [
+  {
+   "id": "group:database:backend/app",
+   "label": "backend/app · data layer",
+   "category": "database",
+   "files": 3,
+   "detail": "backend/app/",
+   "x": 716,
+   "y": 120
+  },
+  {
+   "id": "group:api:backend/app/api",
+   "label": "app/api",
+   "category": "api",
+   "files": 8,
+   "detail": "backend/app/api/",
+   "x": 252,
+   "y": 260
+  },
+  {
+   "id": "group:frontend:frontend/src/components",
+   "label": "src/components",
+   "category": "frontend",
+   "files": 51,
+   "detail": "frontend/src/components/",
+   "x": 716,
+   "y": 480
+  },
+  {
+   "id": "group:auth:backend/app/core",
+   "label": "security.py",
+   "category": "auth",
+   "files": 1,
+   "detail": "backend/app/core/security.py",
+   "x": 948,
+   "y": 140
+  },
+  {
+   "id": "group:integration:backend/app",
+   "label": "utils.py",
+   "category": "integration",
+   "files": 1,
+   "detail": "backend/app/utils.py",
+   "x": 716,
+   "y": 270
+  },
+  {
+   "id": "group:database:backend/app/core",
+   "label": "db.py",
+   "category": "database",
+   "files": 1,
+   "detail": "backend/app/core/db.py",
+   "x": 948,
+   "y": 80
+  },
+  {
+   "id": "group:auth:backend/app/api",
+   "label": "login.py",
+   "category": "auth",
+   "files": 1,
+   "detail": "backend/app/api/routes/login.py",
+   "x": 484,
+   "y": 190
+  },
+  {
+   "id": "group:frontend:frontend/src/client",
+   "label": "src/client",
+   "category": "frontend",
+   "files": 2,
+   "detail": "frontend/src/client/",
+   "x": 948,
+   "y": 430
+  },
+  {
+   "id": "group:frontend:frontend/src/hooks",
+   "label": "src/hooks",
+   "category": "frontend",
+   "files": 4,
+   "detail": "frontend/src/hooks/",
+   "x": 252,
+   "y": 440
+  },
+  {
+   "id": "group:backend:backend/app",
+   "label": "backend/app · backend",
+   "category": "backend",
+   "files": 2,
+   "detail": "backend/app/",
+   "x": 20,
+   "y": 260
+  },
+  {
+   "id": "group:frontend:frontend/src",
+   "label": "frontend/src",
+   "category": "frontend",
+   "files": 3,
+   "detail": "frontend/src/",
+   "x": 484,
+   "y": 500
+  },
+  {
+   "id": "group:frontend:frontend/src/routes",
+   "label": "src/routes",
+   "category": "frontend",
+   "files": 9,
+   "detail": "frontend/src/routes/",
+   "x": 20,
+   "y": 540
+  },
+  {
+   "id": "group:database:backend/app/alembic",
+   "label": "app/alembic",
+   "category": "database",
+   "files": 6,
+   "detail": "backend/app/alembic/",
+   "x": 484,
+   "y": 20
+  },
+  {
+   "id": "ext:sqlmodel",
+   "label": "sqlmodel",
+   "category": "database",
+   "files": 1,
+   "detail": "sqlmodel (external package)",
+   "x": 1180,
+   "y": 130
+  },
+  {
+   "id": "group:auth:frontend/src/routes",
+   "label": "login.tsx",
+   "category": "auth",
+   "files": 1,
+   "detail": "frontend/src/routes/login.tsx",
+   "x": 20,
+   "y": 390
+  },
+  {
+   "id": "group:frontend:frontend/src/lib",
+   "label": "utils.ts",
+   "category": "frontend",
+   "files": 1,
+   "detail": "frontend/src/lib/utils.ts",
+   "x": 948,
+   "y": 550
+  }
+ ],
+ "edges": [
+  [
+   "group:backend:backend/app",
+   "group:api:backend/app/api"
+  ],
+  [
+   "group:frontend:frontend/src",
+   "group:frontend:frontend/src/components"
+  ],
+  [
+   "group:api:backend/app/api",
+   "group:auth:backend/app/api"
+  ],
+  [
+   "group:frontend:frontend/src/routes",
+   "group:frontend:frontend/src/hooks"
+  ],
+  [
+   "group:database:backend/app",
+   "group:auth:backend/app/core"
+  ],
+  [
+   "group:database:backend/app",
+   "group:database:backend/app/core"
+  ],
+  [
+   "group:integration:backend/app",
+   "group:auth:backend/app/core"
+  ],
+  [
+   "group:database:backend/app/alembic",
+   "group:database:backend/app"
+  ],
+  [
+   "group:api:backend/app/api",
+   "group:auth:backend/app/core"
+  ],
+  [
+   "group:api:backend/app/api",
+   "group:database:backend/app/core"
+  ],
+  [
+   "group:api:backend/app/api",
+   "group:database:backend/app"
+  ],
+  [
+   "group:database:backend/app/core",
+   "group:database:backend/app"
+  ],
+  [
+   "group:frontend:frontend/src/hooks",
+   "group:frontend:frontend/src/client"
+  ],
+  [
+   "group:frontend:frontend/src/hooks",
+   "group:frontend:frontend/src"
+  ],
+  [
+   "group:frontend:frontend/src/routes",
+   "group:frontend:frontend/src/components"
+  ],
+  [
+   "group:auth:frontend/src/routes",
+   "group:frontend:frontend/src/client"
+  ],
+  [
+   "group:auth:frontend/src/routes",
+   "group:frontend:frontend/src/components"
+  ],
+  [
+   "group:auth:frontend/src/routes",
+   "group:frontend:frontend/src/hooks"
+  ],
+  [
+   "group:frontend:frontend/src/routes",
+   "group:frontend:frontend/src/client"
+  ],
+  [
+   "group:frontend:frontend/src/routes",
+   "group:frontend:frontend/src"
+  ],
+  [
+   "group:auth:backend/app/api",
+   "group:database:backend/app"
+  ],
+  [
+   "group:auth:backend/app/api",
+   "group:api:backend/app/api"
+  ],
+  [
+   "group:auth:backend/app/api",
+   "group:auth:backend/app/core"
+  ],
+  [
+   "group:auth:backend/app/api",
+   "group:integration:backend/app"
+  ],
+  [
+   "group:api:backend/app/api",
+   "group:integration:backend/app"
+  ],
+  [
+   "group:frontend:frontend/src/components",
+   "group:frontend:frontend/src/client"
+  ],
+  [
+   "group:frontend:frontend/src/components",
+   "group:frontend:frontend/src/hooks"
+  ],
+  [
+   "group:frontend:frontend/src/components",
+   "group:frontend:frontend/src"
+  ],
+  [
+   "group:frontend:frontend/src/components",
+   "group:frontend:frontend/src/lib"
+  ],
+  [
+   "group:database:backend/app",
+   "ext:sqlmodel"
+  ],
+  [
+   "group:api:backend/app/api",
+   "ext:sqlmodel"
+  ],
+  [
+   "group:database:backend/app/core",
+   "ext:sqlmodel"
+  ],
+  [
+   "group:database:backend/app/alembic",
+   "ext:sqlmodel"
+  ]
+ ],
+ "stats": [
+  [
+   "files",
+   248
+  ],
+  [
+   "API routes",
+   23
+  ],
+  [
+   "data models",
+   2
+  ]
+ ],
+ "firstFiles": [
+  "backend/app/main.py",
+  "backend/app/api/routes/users.py",
+  "backend/app/models.py",
+  "frontend/src/lib/utils.ts",
+  "frontend/src/client/index.ts"
+ ]
+}
